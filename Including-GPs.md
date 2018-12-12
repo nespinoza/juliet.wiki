@@ -1,0 +1,1 @@
+As stated in the previous section, `juliet` can incorporate Gaussian Processes (GPs) to model both the photometry and the radial-velocities.
