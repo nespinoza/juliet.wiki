@@ -24,11 +24,11 @@ Given these, a `juliet` run will write, after convergence, different publication
 A typical `juliet` run can be started by running:
 `python juliet.py --flag1 -flag2 value ...`. An up-to-date list of flags can be found [here](https://github.com/nespinoza/juliet/blob/master/FLAGS.md). For its most basic usage, the main flags to be fed to `juliet` are the ones that define the location of the **lightcurve file** (see Section 3 below), the location of the **radial-velocity file** (see Section 3 below) and the location of the **prior file** (see Section 2 blow). These are, respectively:
 
-* `-lcfile /your/path/to/lighcurve/lcdata.dat` flag that defines the location of the lightcurve file (located in `/your/path/to/lighcurve/lcdata.dat` in our example).
-* `-rvfile /your/path/to/rvs/rvdata.dat` flag that defines the location of the radial-velocity file (located in `/your/path/to/rvs/rvdata.dat` in our example).
-* `-priorfile /your/path/to/priors/priors.dat` flag that defines the location of the prior file (located in `/your/path/to/priors/priors.dat` in our example).
+* `-lcfile`: this flag defines the location of the lightcurve file (e.g., if located in `/your/path/to/lighcurve/lcdata.dat`, one would do `python juliet.py -lcfile /your/path/to/lighcurve/lcdata.dat`).
+* `-rvfile`: this flag that defines the location of the radial-velocity file (e.g., if located in `/your/path/to/rvs/rvdata.dat`, one would do `python juliet.py -rvfile /your/path/to/rvs/rvdata.dat`).
+* `-priorfile`: this flag defines the location of the prior file (e.g., if located in `/your/path/to/priors/priorfile.dat`, one would do `python juliet.py -priorfile /your/path/to/priors/priorfile.dat`).
 
-For practical uses, read the examples within this tutorial.
+Of course, when running `juliet` one can combine flags. For example, for a fit that includes photometry and radial-velocities, using the example above one would do: `python juliet.py -lcfile /your/path/to/lighcurve/lcdata.dat -rvfile /your/path/to/rvs/rvdata.dat -priorfile /your/path/to/priors/priorfile.dat`. For practical uses, read the examples within this tutorial.
 
 ### 2. Prior file
 Priors for the parameters to be fitted are fed to `juliet` via a so-called "prior file", which has a 
@@ -87,7 +87,9 @@ Although these are the basic planetary priors used within `juliet`, the code all
     sigma_w_rv_RVI     Jitter added in quadrature to radial-velocity instrument RVI 
                        (same units as data).
 
-Here, `q1` and `q2` are the limb-darkening parametrizations of [Kipping (2013)](https://ui.adsabs.harvard.edu/#abs/arXiv:1308.0009) for two-parameter laws. If the linear law is to be used, the user has to only define `q1` which will be interpreted directly as the limb-darkening coefficient of the linear law. For `juliet` analyses only using photometry, `mdilution, mflux, sigma_w, q1` and `q2` have to defined. For analyses only using radial-velocity measurements, `mu` and `sigma_w_rv` have to be defined. All must be defined in the case of joint fits. 
+Here, `q1` and `q2` are the limb-darkening parametrizations of [Kipping (2013)](https://ui.adsabs.harvard.edu/#abs/arXiv:1308.0009) for two-parameter limb-darkening laws for all laws except for the logarithmic, where they correspond to the transformations in [Espinoza & Jordan (2016)](http://adsabs.harvard.edu/abs/2016MNRAS.457.3573E). If the linear law is to be used, the user has to only define `q1` which will be interpreted directly as the limb-darkening coefficient of the linear law. For `juliet` analyses only using photometry, `mdilution, mflux, sigma_w, q1` and `q2` have to defined. For analyses only using radial-velocity measurements, `mu` and `sigma_w_rv` have to be defined. All must be defined in the case of joint fits. 
+
+By default, the limb-darkening law assumed in the fits for all instruments is the quadratic law. However, one can define different limb-darkening laws for different instruments using the `-ldlaw` flag, giving to this flag the instrument-dash the law for all instruments separated by commas. For example, if one wants to use the quadratic law for TESS photometry, logarithmic for K2 photometry and linear for LCOGT photometry, one would do `-ldlaw TESS-quadratic,K2-logarithmic,LCOGT-linear`
 
 #### 2.3 Prior distributions
 For a `juliet` run to be started, a _prior file_ needs not only the parameters to be included in the fit but also their prior distribution, along with the hyperparameters. Currently, `juliet` supports the following prior distributions to be defined for the parameters:
