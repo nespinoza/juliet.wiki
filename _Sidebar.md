@@ -1,4 +1,4 @@
-# My menu
+# Juliet wiki menu
 * [Home][home]
 * [Installing and basic usage][install]
 * [Advanced Usage: GPs][gps]
