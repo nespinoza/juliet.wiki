@@ -46,13 +46,21 @@ instruments, which parameters are to be jointly constrained, etc. There are two 
 
     # Name     Description
     P_p1       The planetary period of the planet under study (days).
+
     t0_p1      The time-of-transit center of the planet under study (days).
+
     p_p1       Planet-to-star radius ratio (Rp/Rs).
+
     b_p1       Impact parameter of the orbit.
+
     a_p1       Scaled semi-major axis of the orbit (a/R*).
+
     ecc_p1     Eccentricity of the orbit.
+
     omega_p1   Argument of periastron passage of the orbit (in degrees).
-    K_p1       Semi-major amplitude of the orbit of the planet (same units as radial-velocity data).
+
+    K_p1       Semi-major amplitude of the orbit of the planet 
+               (same units as radial-velocity data).
     
 Here, the `_p1` part of the parameter names in the _prior file_ define the planet to which these properties pertain. In this way, several planetary systems can be fitted simultaneously by defining the same parameters for different planets, e.g., `P_p2`, `P_p3`, etc. Importantly, in the structure of the _prior file_, the planets have 
 to be numbered with increased periods. That means that within `juliet`, `P_p1 < P_p2 < P_p3 ... < P_pn`. When fitting for transit data, **all of the above but `K` have to be defined** for each planet. When fitting radial-velocities, **only `P, t0, ecc, omega` and `K` have to be defined**. When fitting both, **all of these have to be defined**. 
@@ -69,12 +77,21 @@ Although these are the basic planetary priors used within `juliet`, the code all
 
     # Name             Description
     mdilution_PI       The dilution factor for photometric instrument PI.
+
     mflux_PI           The offset relative flux for photometric instrument PI.
-    sigma_w_PI         The jitter (in parts-per-million) added in quadrature to photometric instrument PI.
+
+    sigma_w_PI         The jitter (in parts-per-million) added in quadrature 
+                       to photometric instrument PI.
+
     q1_PI              Limb-darkening parametrization for photometric instrument PI.
+
     q2_PI              Limb-darkening parametrization for photometric instrument PI.
-    mu_RVI             Systemic radial-velocity for radial-velocity instrument RVI (same units as data).
-    sigma_w_rv_RVI     Jitter added in quadrature to radial-velocity instrument RVI (same units as data).
+
+    mu_RVI             Systemic radial-velocity for radial-velocity instrument 
+                       RVI (same units as data).
+
+    sigma_w_rv_RVI     Jitter added in quadrature to radial-velocity instrument RVI 
+                       (same units as data).
 
 Here, `q1` and `q2` are the limb-darkening parametrizations of [Kipping (2013)](https://ui.adsabs.harvard.edu/#abs/arXiv:1308.0009) for two-parameter laws. If the linear law is to be used, the user has to only define `q1` which will be interpreted directly as the limb-darkening coefficient of the linear law. For `juliet` analyses only using photometry, `mdilution, mflux, sigma_w, q1` and `q2` have to defined. For analyses only using radial-velocity measurements, `mu` and `sigma_w_rv` have to be defined. All must be defined in the case of joint fits. 
 
@@ -82,14 +99,21 @@ Here, `q1` and `q2` are the limb-darkening parametrizations of [Kipping (2013)](
 For a `juliet` run to be started, a _prior file_ needs not only the parameters to be included in the fit but also their prior distribution, along with the hyperparameters. Currently, `juliet` supports the following prior distributions to be defined for the parameters:
     
     # Distribution            Description
-    Uniform                   A uniform distribution defined between a lower and upper limit.
-    Normal                    A normal distribution defined by its mean and standard-deviation.
-    TruncatedNormal           A normal distribution defined by its mean and standard-deviation, along with
-                              a lower and upper limit defining its support.
-    Jeffreys                  A log-uniform distribution defined between a lower and upper limit.
-    Beta                      A beta distribution having support between 0 and 1, defined by its alpha 
-                              and beta shape parameters.
-    Exponential               An exponential distribution with unitary mean value.
+    Uniform                   A uniform distribution defined between a lower 
+                              and upper limit.
+
+    Normal                    A normal distribution defined by its mean and 
+                              standard-deviation.
+
+    TruncatedNormal           A normal distribution defined by its mean and 
+                              standard-deviation, along with a lower and upper 
+                              limit defining its support.
+
+    Jeffreys                  A log-uniform distribution defined between a lower 
+                              and upper limit.
+
+    Beta                      A beta distribution having support between 0 and 1, 
+                              defined by its alpha and beta shape parameters.
 
 Further distributions can be made available for `juliet` upon request, as they are extremely easy to implement. If a parameter wants to be fixed to a known value, then the prior distribution can be set to `FIXED` in a _prior file_.
 
