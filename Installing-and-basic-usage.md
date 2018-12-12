@@ -32,6 +32,7 @@ structure similar to this:
       t0_p1          Normal          2450000,2460000
       r1_p1          Uniform         0,1
       r2_p1          Uniform         0,1
+      a              FIXED           10
       . 
       .
       .
@@ -56,9 +57,12 @@ instruments, which parameters are to be jointly constrained, etc. There are two 
 Here, the `_p1` part of the parameter names in the _prior file_ define the planet to which these properties pertain. In this way, several planetary systems can be fitted simultaneously by defining the same parameters for different planets, e.g., `P_p2`, `P_p3`, etc. Importantly, in the structure of the _prior file_, the planets have 
 to be numbered with increased periods. That means that within `juliet`, `P_p1 < P_p2 < P_p3 ... < P_pn`. When fitting for transit data, **all of the above but `K` have to be defined** for each planet. When fitting radial-velocities, **only `P, t0, ecc, omega` and `K` have to be defined**. When fitting both, **all of these have to be defined**. 
 
-Although these are the basic planetary priors used within `juliet`, the code allows to perform two more advanced and efficient parametrizations. The first is the one proposed by [Espinoza (2018)](http://iopscience.iop.org/article/10.3847/2515-5172/aaef38/meta), in which instead of fitting for `p` and `b`, one fits for the parameters `r1` and `r2` which, if sampled with uniform priors between 0 and 1, are able to allow only physically plausible values for `p` and `b` (i.e., `p < 1 + b`). This parametrization needs one to define the smallest planet-to-star radius ratio to be considered, `pl` and the maximum planet-to-star radius ratio to be considered, `pu`. For a coarse search, one could set `pl` to zero and `pu` to 1. To use this parametrization within `juliet`, one has to (1) define the priors for `r1` and `r2` in the _priors file_ and (2) use the flags `--efficient_bp`, and define the values of `pl` and `pu` via the flags `-pl` and `-pl`. In this way, if a `juliet` run wants to be made using this parametrization, setting `pl` to 0 and `pu` to one, one would do `python juliet.py --efficient_bp -pl 0 -pu 1`. 
+Although these are the basic planetary priors used within `juliet`, the code allows to perform three more advanced and efficient parametrizations:
+* **The first is the one proposed by [Espinoza (2018)](http://iopscience.iop.org/article/10.3847/2515-5172/aaef38/meta)**, in which instead of fitting for `p` and `b`, one fits for the parameters `r1` and `r2` which, if sampled with uniform priors between 0 and 1, are able to allow only physically plausible values for `p` and `b` (i.e., `p < 1 + b`). This parametrization needs one to define the smallest planet-to-star radius ratio to be considered, `pl` and the maximum planet-to-star radius ratio to be considered, `pu`. For a coarse search, one could set `pl` to zero and `pu` to 1. To use this parametrization within `juliet`, one has to (1) define the priors for `r1` and `r2` in the _priors file_ and (2) use the flags `--efficient_bp`, and define the values of `pl` and `pu` via the flags `-pl` and `-pl`. In this way, if a `juliet` run wants to be made using this parametrization, setting `pl` to 0 and `pu` to one, one would do `python juliet.py --efficient_bp -pl 0 -pu 1`. 
 
-The second parametrization allowed by `juliet` is to define a prior for the stellar density, `rho` instead of the scaled semi-major axis of the planets, `a`. This is useful because setting this for a system, using Kepler's third law one can recover `a` for each planet using only the period, `P`, which is a mandatory parameter for any `juliet` run. In this way, instead of fitting for `a` for different planetary systems, a single value of `rho` can be defined for the system.
+* **The second parametrization** allowed by `juliet` is to define a prior for the stellar density, `rho` instead of the scaled semi-major axis of the planets, `a`. This is useful because setting this for a system, using Kepler's third law one can recover `a` for each planet using only the period, `P`, which is a mandatory parameter for any `juliet` run. In this way, instead of fitting for `a` for different planetary systems, a single value of `rho` can be defined for the system.
+
+* **The third parametrization** has to do with the eccentricity and the argument of periastron. `juliet` allows either to (1) fit for them directly (via the `ecc` and `omega` parameters), (2) to fit for the parameters `esinomega` = `ecc*sin(omega*180/pi)` and `ecosomega` = `ecc*cos(omega*180/pi)` or (3) to fit for the parameters `sesinomega` = `sqrt(ecc)*sin(omega*180/pi)` and `secosomega` = `sqrt(ecc)*cos(omega*180/pi)`. The latter two are typically defined between -1 and 1, and within `juliet` it is always ensured that the eccentricity is smaller than 1.
 
 #### 2.2 Instrument parameters
 **The instrument parameters** for a photometric instrument called `PI` (e.g. `PI` can be `TESS`, `K2`, `LCOGT`, etc.) and a radial-velocity instrument called `RVI` (e.g., `RVI` can be `HARPS`, `FEROS`, `CORALIE`, etc.) are:
@@ -74,3 +78,76 @@ The second parametrization allowed by `juliet` is to define a prior for the stel
 
 Here, `q1` and `q2` are the limb-darkening parametrizations of [Kipping (2013)](https://ui.adsabs.harvard.edu/#abs/arXiv:1308.0009) for two-parameter laws. If the linear law is to be used, the user has to only define `q1` which will be interpreted directly as the limb-darkening coefficient of the linear law. For `juliet` analyses only using photometry, `mdilution, mflux, sigma_w, q1` and `q2` have to defined. For analyses only using radial-velocity measurements, `mu` and `sigma_w_rv` have to be defined. All must be defined in the case of joint fits. 
 
+#### 2.3 Prior distributions
+For a `juliet` run to be started, a _prior file_ needs not only the parameters to be included in the fit but also their prior distribution, along with the hyperparameters. Currently, `juliet` supports the following prior distributions to be defined for the parameters:
+    
+    # Distribution            Description
+    Uniform                   A uniform distribution defined between a lower and upper limit.
+    Normal                    A normal distribution defined by its mean and standard-deviation.
+    TruncatedNormal           A normal distribution defined by its mean and standard-deviation, along with
+                              a lower and upper limit defining its support.
+    Jeffreys                  A log-uniform distribution defined between a lower and upper limit.
+    Beta                      A beta distribution having support between 0 and 1, defined by its alpha 
+                              and beta shape parameters.
+    Exponential               An exponential distribution with unitary mean value.
+
+Further distributions can be made available for `juliet` upon request, as they are extremely easy to implement. If a parameter wants to be fixed to a known value, then the prior distribution can be set to `FIXED` in a _prior file_.
+
+#### 2.4 Writing a prior file
+As explained above, a _prior file_ is at the core of `juliet` and defines the parameters to be fitted, along with the planetary systems present in a given model. The _prior file_ must be a plain text file with the following structure, in which we have assumed a toy model in which transits are observed for planet `p1` in TESS and K2, whereas radial-velocities for both are observed with HARPS radial-velocity follow-up:
+
+    # Parameter           Prior             Hyperparameters of the prior
+    #
+    # First, for planet 1 including transits and RVs:
+    P_p1                  Normal            6.0,1.0
+    t0_p1                 FIXED             2450000.
+    a_p1                  Jeffreys          0.1,100
+    b_p1                  FIXED             0.0 
+    p_p1                  TruncatedNormal   0.1,0.05,0.0,1.0
+    sesinomega_p1         Uniform           -1,1
+    secosomega_p1         Uniform           -1,1
+    K_p1                  Uniform           0.0,100.
+    # Planet 2, which we assume does not transit:
+    P_p2                  Normal            10,0.1
+    t0_p2                 Normal            2459999.,1.0
+    ecc_p2                FIXED             0.0
+    omega_p2              FIXED             90.0
+    K_p2                  Uniform           0.0,100.
+    # Priors for photometric instrumental variables for TESS photometry:
+    q1_TESS               Uniform           0,1
+    q2_TESS               Uniform           0,1
+    sigma_w_TESS          FIXED             0.0
+    # Priors for photometric instrumental variables for K2 photometry:
+    q1_K2                 Uniform           0,1
+    q2_K2                 Uniform           0,1
+    sigma_w_K2            Jeffreys          0.01,1000
+    # Priors for RV instrument HARPS:
+    mu_HARPS              Normal            0.0,100.
+    sigma_w_rv_HARPS      Jeffreys          0.01,100.       
+ 
+As can be seen, the _prior file_ contains in its first column the definition of the planetary and instrumental parameters for each planet/instrument in the system. The second column contains the prior assumed for a given value. Finally, the third column indicates the hyperparameters of the selected priors separated by commas: for `Uniform` and `Jeffreys` priors, these indicate the lower and upper limits. For `Normal` priors, these define the mean and standard-deviation of the prior. For a `TruncatedNormal` prior, the first two parameters define the mean and standard-deviation of the normal distribution, whereas the last two parameters define the support of the distribution. Finally, for a `Beta` distribution these define the alpha and beta shape-parameters.
+
+### 3. Datasets
+
+The datasets to be given within `juliet` have to have a certain structure. The mandatory files that have to be fed to `juliet` in order to perform its analyses are:
+
+* **A lightcurve(s) file.** This file contains all the available photometry for a system. The structure of the file is as follows
+
+    # Time               Relative Flux         Error on Relative Flux           Instrument
+    2450000.1001         1.0000053             0.000021                         TESS
+    2450000.1003         1.0000023             0.000034                         TESS
+    2450000.1005         1.0000064             0.000024                         TESS
+    2450000.1007         1.0000052             0.000014                         TESS
+    .
+    .
+    . 
+    2452324.2001         1.0000074             0.000022                         K2
+    2452324.2021         1.0000056             0.000026                         K2
+    2452324.2041         1.0000024             0.000027                         K2
+    .
+    .
+    .
+
+* **A radial-velocity file.** This file contains all the available radial-velocity for a system. The structure of the file is the same as the lightcurve file, but the `Relative flux` is changed by the radial-velocity and the `Error on Relative Flux` is changed by the radial-velocity errors.
+
+We touch on more advanced usages of `juliet` (e.g., inclusion of Gaussian Processes) in the next section.
