@@ -155,7 +155,7 @@ As can be seen, the _prior file_ contains in its first column the definition of 
 
 The datasets to be given within `juliet` have to have a certain structure. The mandatory files that have to be fed to `juliet` in order to perform its analyses are:
 
-* **A lightcurve(s) file.** This file contains all the available photometry for a system. The structure of the file is as follows
+**A lightcurve(s) file.** This file contains all the available photometry for a system. The structure of the file is as follows
 
     # Time               Relative Flux         Error on Relative Flux           Instrument
     2450000.1001         1.0000053             0.000021                         TESS
@@ -172,6 +172,6 @@ The datasets to be given within `juliet` have to have a certain structure. The m
     .
     .
 
-* **A radial-velocity file.** This file contains all the available radial-velocity for a system. The structure of the file is the same as the lightcurve file, but the `Relative flux` is changed by the radial-velocity and the `Error on Relative Flux` is changed by the radial-velocity errors.
+**A radial-velocity file.** This file contains all the available radial-velocity for a system. The structure of the file is the same as the lightcurve file, but the `Relative flux` is changed by the radial-velocity and the `Error on Relative Flux` is changed by the radial-velocity errors.
 
 We touch on more advanced usages of `juliet` (e.g., inclusion of Gaussian Processes) in the next section.
