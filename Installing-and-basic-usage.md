@@ -1,6 +1,7 @@
 # Prerequisites
 
 `juliet` is at essence a (python) wrapper and, as such, needs you to install several libraries before using it. The non-standard libraries that need to be installed in order for `juliet` to work properly are:
+
 * `batman` for transit modelling (https://github.com/lkreidberg/batman).
 * `radvel` for radial-velocity modelling (http://radvel.readthedocs.io/en/latest/).
 * `george` for some Gaussian Process (GP) kernels used within `juliet` (https://github.com/dfm/george).
@@ -21,7 +22,13 @@ Given these, a `juliet` run will write, after convergence, different publication
 
 ### 1. Flags within `juliet`
 A typical `juliet` run can be started by running:
-`python juliet.py --flag1 -flag2 value ...`. An up-to-date list of flags can be found [here](https://github.com/nespinoza/juliet/blob/master/FLAGS.md). For practical uses, read the examples within this tutorial.
+`python juliet.py --flag1 -flag2 value ...`. An up-to-date list of flags can be found [here](https://github.com/nespinoza/juliet/blob/master/FLAGS.md). For its most basic usage, the main flags to be fed to `juliet` are the ones that define the location of the **lightcurve file** (see Section 3 below), the location of the **radial-velocity file** (see Section 3 below) and the location of the **prior file** (see Section 2 blow). These are, respectively:
+
+* `-lcfile /your/path/to/lighcurve/lcdata.dat` flag that defines the location of the lightcurve file (located in `/your/path/to/lighcurve/lcdata.dat` in our example).
+* `-rvfile /your/path/to/rvs/rvdata.dat` flag that defines the location of the radial-velocity file (located in `/your/path/to/rvs/rvdata.dat` in our example).
+* `-priorfile /your/path/to/priors/priors.dat` flag that defines the location of the prior file (located in `/your/path/to/priors/priors.dat` in our example).
+
+For practical uses, read the examples within this tutorial.
 
 ### 2. Prior file
 Priors for the parameters to be fitted are fed to `juliet` via a so-called "prior file", which has a 
@@ -46,19 +53,12 @@ instruments, which parameters are to be jointly constrained, etc. There are two 
 
     # Name     Description
     P_p1       The planetary period of the planet under study (days).
-
     t0_p1      The time-of-transit center of the planet under study (days).
-
     p_p1       Planet-to-star radius ratio (Rp/Rs).
-
     b_p1       Impact parameter of the orbit.
-
     a_p1       Scaled semi-major axis of the orbit (a/R*).
-
     ecc_p1     Eccentricity of the orbit.
-
     omega_p1   Argument of periastron passage of the orbit (in degrees).
-
     K_p1       Semi-major amplitude of the orbit of the planet 
                (same units as radial-velocity data).
     
@@ -77,19 +77,13 @@ Although these are the basic planetary priors used within `juliet`, the code all
 
     # Name             Description
     mdilution_PI       The dilution factor for photometric instrument PI.
-
     mflux_PI           The offset relative flux for photometric instrument PI.
-
     sigma_w_PI         The jitter (in parts-per-million) added in quadrature 
                        to photometric instrument PI.
-
     q1_PI              Limb-darkening parametrization for photometric instrument PI.
-
     q2_PI              Limb-darkening parametrization for photometric instrument PI.
-
     mu_RVI             Systemic radial-velocity for radial-velocity instrument 
                        RVI (same units as data).
-
     sigma_w_rv_RVI     Jitter added in quadrature to radial-velocity instrument RVI 
                        (same units as data).
 
@@ -101,17 +95,13 @@ For a `juliet` run to be started, a _prior file_ needs not only the parameters t
     # Distribution            Description
     Uniform                   A uniform distribution defined between a lower 
                               and upper limit.
-
     Normal                    A normal distribution defined by its mean and 
                               standard-deviation.
-
     TruncatedNormal           A normal distribution defined by its mean and 
                               standard-deviation, along with a lower and upper 
                               limit defining its support.
-
     Jeffreys                  A log-uniform distribution defined between a lower 
                               and upper limit.
-
     Beta                      A beta distribution having support between 0 and 1, 
                               defined by its alpha and beta shape parameters.
 
@@ -155,7 +145,7 @@ As can be seen, the _prior file_ contains in its first column the definition of 
 
 The datasets to be given within `juliet` have to have a certain structure. The mandatory files that have to be fed to `juliet` in order to perform its analyses are:
 
-**A lightcurve(s) file.** This file contains all the available photometry for a system. The structure of the file is as follows
+**1) A lightcurve(s) file.** This file contains all the available photometry for a system. The structure of the file is as follows
 
     # Time               Relative Flux         Error on Relative Flux           Instrument
     2450000.1001         1.0000053             0.000021                         TESS
@@ -172,6 +162,6 @@ The datasets to be given within `juliet` have to have a certain structure. The m
     .
     .
 
-**A radial-velocity file.** This file contains all the available radial-velocity for a system. The structure of the file is the same as the lightcurve file, but the `Relative flux` is changed by the radial-velocity and the `Error on Relative Flux` is changed by the radial-velocity errors.
+**2) A radial-velocity file.** This file contains all the available radial-velocity for a system. The structure of the file is the same as the lightcurve file, but the `Relative flux` is changed by the radial-velocity and the `Error on Relative Flux` is changed by the radial-velocity errors.
 
 We touch on more advanced usages of `juliet` (e.g., inclusion of Gaussian Processes) in the next section.
