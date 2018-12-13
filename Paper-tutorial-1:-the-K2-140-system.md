@@ -1,7 +1,7 @@
-Here we present the files and data used to perform the analyses in the paper for the K2-140 system.
+Here we present the files and data used to perform the analyses in the paper for the K2-140 system. The data can be found on the `juliet` [Github Repository under the `tutorial1` folder](https://github.com/nespinoza/juliet/tree/master/tutorial1).
 
 ## Photometry-only analysis
-To fit the photometry, we used the following prior file for this system:
+To perform the photometry-only analysis presented in the paper, we used the following prior file for this system:
 
     # Physical parameters of the transiting system:
     P_p1                  Normal            6.5693,0.0100
@@ -26,3 +26,5 @@ To fit the photometry, we used the following prior file for this system:
 The `juliet` call we made was:
 
     python juliet.py -lcfile tutorial1/data/K2-140_lc.dat -ldlaw K2-quadratic,LCOGT-linear -lctimedef K2-TDB,LCOGT-UTC -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 --efficient_bp -pl 0. -pu 1. -priorfile tutorial1/priors/K2-140_photonly.dat -ofolder K2-140_circular_phot -nlive 500
+
+Here, the `-lctimedef` defines what the time-stamps are for the instruments. The `-instrument_supersamp` flag defines to which instruments we wish to perform super-sampling, whereas the `-n_supersamp` define the number of super-sampled points and `-exptime_supersamp` the exposure time of the observations.
