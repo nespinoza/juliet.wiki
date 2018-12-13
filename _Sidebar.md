@@ -2,7 +2,9 @@
 * [Home][home]
 * [Installing and basic usage][install]
 * [Advanced Usage: GPs][gps]
+* [Tutorial 1: K2-140b][t1]
 
 [home]: https://github.com/nespinoza/juliet/wiki
 [install]: https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage
 [gps]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-GPs
+[t1]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-1:-the-K2-140-system
