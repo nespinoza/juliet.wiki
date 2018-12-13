@@ -1,7 +1,7 @@
 # Juliet wiki menu
 * [Home][home]
 * [Installing and basic usage][install]
-* [Advanced Usage: GPs][gps]
+* [Advanced usage: GPs][gps]
 * [Tutorial 1: K2-140b][t1]
 * [Tutorial 2: the K2-32 multi-planet system][t2]
 
