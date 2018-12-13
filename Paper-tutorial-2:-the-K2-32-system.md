@@ -1,4 +1,8 @@
-Here we present the K2-32 analysis made in the paper. For the full analysis, we used the following prior file:
+Here we present the K2-32 analysis made in the paper. The data can be found on the `juliet` [Github Repository under the `tutorial2` folder](https://github.com/nespinoza/juliet/tree/master/tutorial2).
+
+## Full joint-analysis of the K2-32 multi-planet system
+
+For the full analysis, we used the following prior file:
 
     rho                   Normal            2094,82
     # Physical parameters for K2-32b:
@@ -45,3 +49,5 @@ Here we present the K2-32 analysis made in the paper. For the full analysis, we 
 The `juliet` run was:
 
     python juliet.py -lcfile tutorial2/data/K2-32_lc.dat -lceparamfile tutorial2/data/K2-32_lceparams.dat -rvfile tutorial2/data/K2-32_rvs.dat -ldlaw K2-quadratic -lctimedef K2-TDB -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 --efficient_bp -pl 0. -pu 1.0 -priorfile tutorial2/priors/K2-32_priors.dat -ofolder K2-32_fullcircular -nlive 500 --use_dynesty --dynamic -dynesty_bound single -dynesty_nthreads 10
+
+As with the K2-140 system, we define the supersampling of the K2 photometry. However, in this case we used `dynesty` --- in particular, we used the dynamic nested sampling and the `single` bound method (for details in this latter point, check out Dynesty's [Read The Docs](https://dynesty.readthedocs.io/) webpage).
