@@ -17,7 +17,7 @@ To fit the photometry, we used the following prior file for this system:
     mdilution_K2          FIXED             1.0 
     sigma_w_K2            Jeffreys          1.,500
     mflux_K2              Normal            0.0,0.1
-    # Photometric priors for LCOGT (including GP) photometry:
+    # Photometric priors for LCOGT photometry:
     q1_LCOGT              Uniform           0.0,1.0
     mdilution_LCOGT       FIXED             1.0 
     sigma_w_LCOGT         Jeffreys          1.,5000
