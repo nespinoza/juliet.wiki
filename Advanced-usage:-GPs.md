@@ -39,7 +39,7 @@ Within `juliet`, we have implemented several kernels. Below, we list every kerne
 
 To use those GP kernels for a given photometric instrument, the user indicates the instrument(s) a given hyperparameter pertains to by adding an underscore and the name of the instrument at the end of the hyperparameter definition in the _priors file_. For example, if the hyperparameter `GP_sigma` wants to be defined for instrument TESS, the parameter needs to be called `GP_sigma_TESS`. A given hyperparameter might be shared by different instruments by repeating this process --- i.e., if t`GP_sigma` wants to be shared with TESS and K2, one can do `GP_sigma_TESS_K2`. Finally, to use a given hyperparameter for the radial-velocities, one must add underscore `rv` to the parameter name. That is, if `GP_sigma` wants to be considered for the radial-velocity dataset, one must do `GP_sigma_rv`. This can be linked, again, with the photometric instruments. For example, if the hyperparameter `Prot` wants to be shared between TESS, K2 and the radial-velocity dataset, one would input the prior for the parameter `Prot_K2_TESS_rv` in the _prior file_.
 
-We now list the GPs implemented so far within `juliet`. More kernels can be implemented upon request and/or via git push to the `juliet` repository.
+We now list the kernels implemented so far within `juliet`. More kernels can be implemented upon request and/or via git push to the `juliet` repository.
 
 * **Multi-dimensional squared-exponential kernel**
 
