@@ -2,6 +2,7 @@
 * [Home][home]
 * [Installing and basic usage][install]
 * [Advanced usage: GPs][gps]
+* [Advanced usage: time definitions][time]
 * [Tutorial 1: K2-140b][t1]
 * [Tutorial 2: the K2-32 multi-planet system][t2]
 * [Citing juliet][cj]
@@ -9,6 +10,7 @@
 [home]: https://github.com/nespinoza/juliet/wiki
 [install]: https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage
 [gps]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-GPs
+[time]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-time-definitions
 [t1]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-1:-the-K2-140-system
 [t2]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-2:-the-K2-32-system
 [cj]: https://github.com/nespinoza/juliet/wiki/Citing-the-code
