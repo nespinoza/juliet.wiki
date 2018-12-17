@@ -1,0 +1,3 @@
+If using `juliet` for your research, please cite our paper: <link>
+
+In addition, and depending on the kind of fits performed on the data, please also cite the corresponding software used by `juliet` to perform the fits. For example, if transit fits are performed, cite `batman`; if radial-velocity fits are performed, cite `radvel`. If GPs are used, cite either `george` and/or `celerite`. Depending on which Nested Sampling algorithm is used, cite `dynesty` or `MultiNest/PyMultinest`; see the [installlation webpage](https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage) for details on the citations for these packages.
