@@ -18,7 +18,7 @@
 2. A so-called **prior file**, which the user has to create in order to feed the priors of the parameters to be sampled to `juliet`.
 3. A **dataset** which, as will be seen below and as we will also see in the tutorials, can be composed of relative fluxes, radial-velocity measurements, external parameters and all of the above. 
 
-Given these, a `juliet` run will write, after convergence, different publication-quality plots showing the fits to the data, along with the posterior quantiles of the fitted parameters and a `pickle` file that contains not only the posterior samples, but also an estimate of the bayesian evidence, `lnZ`, and the associated error, `lnZerr`, of the current model. We outline in the tutorials what this output pickle file looks like and what can you do with it. Below we give a comprehensive definition of each of those user-inputs.
+Given these, a `juliet` run will write, after convergence, different publication-quality plots showing the fits to the data, along with the posterior quantiles of the fitted parameters on a file called `posteriors.dat` and a `pickle` file that contains not only the posterior samples, but also an estimate of the bayesian evidence, `lnZ`, and the associated error, `lnZerr`, of the current model. We outline in the tutorials what this output pickle file looks like and what can you do with it. Below we give a comprehensive definition of each of those user-inputs.
 
 ### 1. Flags within `juliet`
 
