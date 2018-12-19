@@ -7,6 +7,7 @@
 * [Tutorial 1: K2-140b][t1]
 * [Tutorial 2: the K2-32 multi-planet system][t2]
 * [Citing juliet][cj]
+* [Acknowledgements][ack]
 
 [home]: https://github.com/nespinoza/juliet/wiki
 [install]: https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage
@@ -16,3 +17,4 @@
 [t1]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-1:-the-K2-140-system
 [t2]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-2:-the-K2-32-system
 [cj]: https://github.com/nespinoza/juliet/wiki/Citing-the-code
+[ack]: https://github.com/nespinoza/juliet/wiki/Acknowledgements
