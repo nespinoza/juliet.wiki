@@ -12,7 +12,7 @@ In addition, and depending on the kind of fits performed on the data, please als
 
 * **If transit fits were performed**, cite `batman`:
 ```
-@ARTICLE{2015PASP..127.1161K,
+@ARTICLE{batman,
        author = {{Kreidberg}, Laura},
         title = "{batman: BAsic Transit Model cAlculatioN in Python}",
       journal = {Publications of the Astronomical Society of the Pacific},
@@ -31,7 +31,7 @@ archivePrefix = {arXiv},
 ```
 * **If radial-velocity fits were performed**, cite `radvel`:
 ```
-@ARTICLE{2018PASP..130d4504F,
+@ARTICLE{radvel,
    author = {{Fulton}, B.~J. and {Petigura}, E.~A. and {Blunt}, S. and {Sinukoff}, E.
 	},
     title = "{RadVel: The Radial Velocity Modeling Toolkit}",
