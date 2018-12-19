@@ -38,7 +38,11 @@ A typical `juliet` run can be started by running: `python juliet.py --flag1 -fla
 | `-rvfile`      | File containing the radial-velocity measurements | `python juliet.py -rvfile /yourpath/rvdata.dat` |
 | `-priorfile`   | File defining the priors for the parameters to be fitted | `python juliet.py -priorfile /yourpath/priorfile.dat` |
 
-Of course, when running `juliet` one can combine flags. For example, for a fit that includes photometry and radial-velocities, using the example above one would do: `python juliet.py -lcfile /your/path/to/lighcurve/lcdata.dat -rvfile /your/path/to/rvs/rvdata.dat -priorfile /your/path/to/priors/priorfile.dat`. For practical uses, read the examples within this tutorial.
+Of course, when running `juliet` one can combine flags. For example, for a fit that includes photometry and radial-velocities, using the example above one would do: 
+```
+python juliet.py -lcfile /your/path/to/lighcurve/lcdata.dat -rvfile /your/path/to/rvs/rvdata.dat -priorfile /your/path/to/priors/priorfile.dat
+```
+For practical uses, read the examples within this tutorial.
 
 ### 2. Prior file
 At the core of `juliet` is the _prior file_: a file the user has to create to feed the priors of the parameters to be fitted by `juliet`. A typical structure of a _prior file_ looks like this:
