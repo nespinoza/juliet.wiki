@@ -1,7 +1,7 @@
 # Nested samplers within `juliet`
 Currently, `juliet` allows the user to perform Nested Sampling via classical Nested Sampling (either using MultiNest via [PyMultiNest](https://github.com/JohannesBuchner/PyMultiNest) or via simple or multiple ellipsoids via [dynesty](https://github.com/joshspeagle/dynesty)), via Importance Nested Sampling (via [PyMultiNest](https://github.com/JohannesBuchner/PyMultiNest)) or via Dynamic Nested Sampling (via [dynesty](https://github.com/joshspeagle/dynesty)). 
 
-All the above defined algorithms need as input the so-called live-points, which are the ones that explore the prior volume to compute the evidences and used to gather (unweighted) posterior samples (which are internally weighted to perform the final posterior samples). Within `juliet` the number of live points is set by default to 1000, but this can be changed via the `-nlive` flag, e.g.,
+All the above defined algorithms need as input the so-called live-points, which are the ones that explore the prior volume to compute the evidences and used to gather (unweighted) posterior samples (which are internally weighted to perform the final posterior samples which are saved by `juliet`). Within `juliet` the number of live points is set by default to 1000, but this can be changed via the `-nlive` flag, e.g.,
 ```
 python juliet.py ... -nlive 500
 ```
