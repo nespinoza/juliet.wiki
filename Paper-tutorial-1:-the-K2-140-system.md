@@ -1,4 +1,4 @@
-Here we present the files and data used to perform the analyses in the paper for the K2-140 system. The data can be found on the `juliet` [Github Repository under the `tutorial1` folder](https://github.com/nespinoza/juliet/tree/master/tutorial1).
+Here we present the files and data used to perform [the analyses in the paper for the K2-140 system](https://arxiv.org/abs/1812.08549). The data can be found on the `juliet` [Github Repository under the `tutorial1` folder](https://github.com/nespinoza/juliet/tree/master/tutorial1).
 
 ## Photometry-only analysis
 To perform the photometry-only analysis presented in the paper, we used the following prior file for this system:
