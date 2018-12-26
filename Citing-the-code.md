@@ -3,8 +3,21 @@ If using `juliet` for your research, **please cite our paper**:
 
 ```
 @ARTICLE{juliet,
-       coming soon
+       author = {{Espinoza}, N{\'e}stor and {Kossakowski}, Diana and {Brahm}, Rafael},
+        title = "{Juliet: a versatile modelling tool for transiting and non-transiting exoplanetary systems}",
+      journal = {arXiv e-prints},
+     keywords = {Astrophysics - Earth and Planetary Astrophysics},
+         year = 2018,
+        month = Dec,
+          eid = {arXiv:1812.08549},
+        pages = {arXiv:1812.08549},
+archivePrefix = {arXiv},
+       eprint = {1812.08549},
+ primaryClass = {astro-ph.EP},
+       adsurl = {https://ui.adsabs.harvard.edu/\#abs/2018arXiv181208549E},
+      adsnote = {Provided by the SAO/NASA Astrophysics Data System}
 }
+
 ```
 
 ## Citing codes used by `juliet`
