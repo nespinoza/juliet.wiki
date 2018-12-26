@@ -1,4 +1,4 @@
-Here we present the K2-32 analysis made in the paper. The data can be found on the `juliet` [Github Repository under the `tutorial2` folder](https://github.com/nespinoza/juliet/tree/master/tutorial2).
+Here we present the scripts to perform [the K2-32 system analysis presented in the paper](https://arxiv.org/abs/1812.08549). The data can be found on the `juliet` [Github Repository under the `tutorial2` folder](https://github.com/nespinoza/juliet/tree/master/tutorial2).
 
 ## Full joint-analysis of the K2-32 multi-planet system
 
