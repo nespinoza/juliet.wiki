@@ -46,10 +46,10 @@ We now list the kernels implemented so far within `juliet`. More kernels can be 
 | Hyperparameters | Description |
 | ------------- |-------------  |
 | `GP_sigma`    | Amplitude of the GP (in ppm for the photometry, units of measurements for RVs)|
-| `alpha0`      | Inverse (squared) length-scale/normalized amplitude of the first external parameter |
-| `alpha1`      | Inverse (squared) length-scale/normalized amplitude of the second external parameter|
+| `GP_alpha0`      | Inverse (squared) length-scale/normalized amplitude of the first external parameter |
+| `GP_alpha1`      | Inverse (squared) length-scale/normalized amplitude of the second external parameter|
 | ...      | ... |
-| `alphan`      | Inverse (squared) length-scale/normalized amplitude of the n+1 external parameter |
+| `GP_alphan`      | Inverse (squared) length-scale/normalized amplitude of the n+1 external parameter |
 
 * **Exp-sine-squared kernel**
 
