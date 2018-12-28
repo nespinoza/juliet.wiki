@@ -2,6 +2,7 @@
 * [Home][home]
 * [Installing and basic usage][install]
 * [Advanced usage: GPs][gps]
+* [Advsanced usage: RV trends][rvt]
 * [Advanced usage: time definitions][time]
 * [Advanced usage: Nested Samplers and Multi-threading][mt]
 * [Tutorial 1: K2-140b][t1]
@@ -12,6 +13,7 @@
 [home]: https://github.com/nespinoza/juliet/wiki
 [install]: https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage
 [gps]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-GPs
+[rvt]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-RV-trends
 [time]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-time-definitions
 [mt]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-Nested-Samplers-and-Multi-threading
 [t1]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-1:-the-K2-140-system
