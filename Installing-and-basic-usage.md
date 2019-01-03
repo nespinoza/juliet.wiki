@@ -188,4 +188,4 @@ every instrument, in a very similar structure as for the file containing the pho
     .
     .
 
-For plotting, `juliet` always assumes the radial-velocity data is given in meters per second. However, if input data is given in kilometers per second, for a correct plotting of the data at the end of a `juliet` run one can add the flag `--kms`.
+For plotting, `juliet` always assumes the radial-velocity data is given in meters per second; this is controlled by the `-rvunits` flag, which is set by default to `ms` (i.e., `-rvunits ms`). However, if input data is given in kilometers per second, for a correct plotting of the data at the end of a `juliet` run one can change this by doing `-rvunits kms`.
