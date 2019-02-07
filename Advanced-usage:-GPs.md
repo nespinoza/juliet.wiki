@@ -1,4 +1,4 @@
-Within `juliet`, one can not only fit the data assuming white-gaussian noise; as a matter of fact, one can incorporate Gaussian Processes (GPs) to model both the photometry and the radial-velocities, even sharing hyperparameters between any number of instruments and/or data-type. Below we outline how GPs can be fitted within `juliet` for both the photometry and the radial-velocities, and outline the differences in adding GPs to both datasets, as well as how to join the hyperparameters of the fitted GP.
+Within `juliet`, one can not only fit the data assuming white-gaussian noise (or [linear models in the photometry](https://github.com/nespinoza/juliet/wiki/Advanced-usage:-linear-models)); as a matter of fact, one can incorporate Gaussian Processes (GPs) to model both the photometry and the radial-velocities, even sharing hyperparameters between any number of instruments and/or data-type. Below we outline how GPs can be fitted within `juliet` for both the photometry and the radial-velocities, and outline the differences in adding GPs to both datasets, as well as how to join the hyperparameters of the fitted GP.
 
 ## Using GPs in the photometry
 
