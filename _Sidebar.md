@@ -1,6 +1,7 @@
 # Juliet wiki menu
 * [Home][home]
 * [Installing and basic usage][install]
+* [Advanced usage: linear models][lms]
 * [Advanced usage: GPs][gps]
 * [Advsanced usage: RV trends][rvt]
 * [Advanced usage: time definitions][time]
@@ -12,6 +13,7 @@
 
 [home]: https://github.com/nespinoza/juliet/wiki
 [install]: https://github.com/nespinoza/juliet/wiki/Installing-and-basic-usage
+[lms]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-linear-models
 [gps]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-GPs
 [rvt]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-RV-trends
 [time]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-time-definitions
