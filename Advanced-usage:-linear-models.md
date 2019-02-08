@@ -30,8 +30,8 @@ The **second step** is to define the priors for the coefficients that will weigh
     .
     .
     .
-    theta0_TESS     Normal     -100,100
-    theta1_TESS     Normal     -100,100
+    theta0_TESS     Uniform     -100,100
+    theta1_TESS     Uniform     -100,100
     . 
     . 
     .
