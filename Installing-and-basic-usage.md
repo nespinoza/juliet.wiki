@@ -86,7 +86,7 @@ Although these are the basic planetary priors used within `juliet`, the code all
 * **The third parametrization** has to do with the eccentricity and the argument of periastron. `juliet` allows either to (1) fit for them directly (via the `ecc` and `omega` parameters), (2) to fit for the parameters `esinomega` = `ecc*sin(omega*180/pi)` and `ecosomega` = `ecc*cos(omega*180/pi)` or (3) to fit for the parameters `sesinomega` = `sqrt(ecc)*sin(omega*180/pi)` and `secosomega` = `sqrt(ecc)*cos(omega*180/pi)`. The latter two are typically defined between -1 and 1, and within `juliet` it is always ensured that the eccentricity is smaller than 1.
 
 #### 2.2 Instrument parameters
-**The instrument parameters** define instrument-specific parameters to be fitted within `juliet`. For a photometric instrument called `PI` (e.g. `PI` can be `TESS`, `K2`, `LCOGT`, etc.) and a radial-velocity instrument called `RVI` (e.g., `RVI` can be `HARPS`, `FEROS`, `CORALIE`, etc.), the table below presents all the possible instruments that can be fitted with `juliet`.
+**The instrument parameters** define instrument-specific parameters to be fitted within `juliet`. For a photometric instrument called `PI` (e.g. `PI` can be `TESS`, `K2`, `LCOGT`, etc. --- **any instrument name is permitted by `juliet` as long as it does not contain underscores**) and a radial-velocity instrument called `RVI` (e.g., `RVI` can be `HARPS`, `FEROS`, `CORALIE`, etc.), the table below presents all the possible instruments that can be fitted with `juliet`.
 
 | Parameter name | Description |
 | ------------- |------------- | 
