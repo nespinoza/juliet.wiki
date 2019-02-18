@@ -4,7 +4,7 @@
 * [Advanced usage: linear models][lms]
 * [Advanced usage: GPs][gps]
 * [Advsanced usage: RV trends][rvt]
-* [Advanced usage: time definitions][time]
+* [Advanced usage: time definitions & super sampling][time]
 * [Advanced usage: Nested Samplers and Multi-threading][mt]
 * [Tutorial 1: K2-140b][t1]
 * [Tutorial 2: the K2-32 multi-planet system][t2]
