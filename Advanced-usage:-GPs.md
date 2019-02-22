@@ -60,15 +60,6 @@ We now list the kernels implemented so far within `juliet`. More kernels can be 
 | `GP_Gamma`    | Amplitude of the sine-part of the kernel|
 | `GP_Prot`     | Period of the quasi-periodic kernel|
 
-* **Exp-sine-squared kernel**
-
-| Hyperparameters | Description |
-| ------------- |-------------  |
-| `GP_sigma`    | Amplitude of the GP (in ppm for the photometry, units of measurements for RVs)|
-| `GP_alpha`    | Inverse (squared) length-scale of the external parameter |
-| `GP_Gamma`    | Amplitude of the sine-part of the kernel|
-| `GP_Prot`     | Period of the quasi-periodic GP|
-
 * **`celerite` quasi-periodic kernel**
 
 | Hyperparameters | Description |
