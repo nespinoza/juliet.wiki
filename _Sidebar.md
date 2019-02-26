@@ -17,7 +17,7 @@
 [lms]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-linear-models
 [gps]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-GPs
 [rvt]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-RV-trends
-[time]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-time-definitions
+[time]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-time-definitions-&-super-sampling
 [mt]: https://github.com/nespinoza/juliet/wiki/Advanced-usage:-Nested-Samplers-and-Multi-threading
 [t1]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-1:-the-K2-140-system
 [t2]: https://github.com/nespinoza/juliet/wiki/Paper-tutorial-2:-the-K2-32-system
