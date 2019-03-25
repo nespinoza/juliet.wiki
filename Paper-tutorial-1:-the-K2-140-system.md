@@ -25,7 +25,7 @@ To perform the photometry-only analysis presented in the paper, we used the foll
 
 The `juliet` call we made was:
 
-    python juliet.py -lcfile tutorial1/data/K2-140_lc.dat -ldlaw K2-quadratic,LCOGT-linear -lctimedef K2-TDB,LCOGT-UTC -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 --efficient_bp -pl 0. -pu 1. -priorfile tutorial1/priors/K2-140_photonly.dat -ofolder K2-140_circular_phot -nlive 500
+    python juliet.py -lcfile tutorial1/data/K2-140_lc.dat -ldlaw K2-quadratic,LCOGT-linear -lctimedef K2-TDB,LCOGT-UTC -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 -pl 0. -pu 1. -priorfile tutorial1/priors/K2-140_photonly.dat -ofolder K2-140_circular_phot -nlive 500
 
 Here, the `-lctimedef` defines what the time-stamps are for the instruments. The `-instrument_supersamp` flag defines to which instruments we wish to perform super-sampling, whereas the `-n_supersamp` define the number of super-sampled points and `-exptime_supersamp` the exposure time of the observations.
 
