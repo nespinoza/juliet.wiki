@@ -85,5 +85,5 @@ sigma_w_rv_HARPS      Jeffreys          0.0001,0.1
 
 The `juliet` call we made was:
 ```
-python juliet.py -sdensity_mean 1565 -sdensity_sigma 71 -lcfile tutorial1/data/K2-140_lc.dat -rvfile tutorial1/data/K2-140_rvs.dat -rvunits kms -ldlaw K2-quadratic,LCOGT-linear -lctimedef K2-TDB,LCOGT-UTC -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 --efficient_bp -pl 0. -pu 1. -priorfile tutorial1/priors/K2-140_priors_fullcircular.dat -ofolder K2-140_fullcircular_results -nlive 500
+python juliet.py -sdensity_mean 1565 -sdensity_sigma 71 -lcfile tutorial1/data/K2-140_lc.dat -rvfile tutorial1/data/K2-140_rvs.dat -rvunits kms -ldlaw K2-quadratic,LCOGT-linear -lctimedef K2-TDB,LCOGT-UTC -instrument_supersamp K2 -n_supersamp 20 -exptime_supersamp 0.020434 -pl 0. -pu 1. -priorfile tutorial1/priors/K2-140_priors_fullcircular.dat -ofolder K2-140_fullcircular_results -nlive 500
 ```
