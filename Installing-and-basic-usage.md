@@ -23,7 +23,7 @@ Given the above inputs, a `juliet` run will write, after convergence, different 
 this pickle file is easy --- simply do:
 ```
 import pickle
-posteriors = pickle.load(open('posteriors.pkl','r'))
+posteriors = pickle.load(open('posteriors.pkl','rb'))
 ```
 and the `posteriors` variable will have all the information on the posterior samples. `posteriors['lnZ']` gives 
 the natural log of the evidence, whereas `posteriors['lnZerr']` gives the error on this estimate. `posteriors['posterior_samples']` has a dictionary with the posterior samples from all the fitted parameters. The name of the posterior pickle might vary --- for MultiNest runs it is `posteriors.pkl`. For `dynesty` runs, it will be either `_dynesty_DNS_posteriors.pkl` for Dynamic Nested Sampling runs and `_dynesty_NS_posteriors.pkl` for Nested Sampling runs.
